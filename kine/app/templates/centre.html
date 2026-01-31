@@ -1,0 +1,101 @@
+<!-- ============================================ -->
+<!-- 📄 app/templates/centre.html -->
+<!-- ============================================ -->
+{% extends "base.html" %}
+
+{% block title %}Le Centre - {{ config.CENTRE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Notre Centre</h1>
+        <p>Un lieu dédié à votre bien-être</p>
+    </div>
+</section>
+
+<section class="section section-white">
+    <div class="container">
+        <div class="grid grid-2">
+            <div>
+                <h2>Qui Sommes-Nous ?</h2>
+                <p class="lead">Le Centre de Kinésiologie de Granville a été créé en 2015 avec pour mission d'offrir des soins de qualité en médecine douce.</p>
+
+                <p>Notre équipe de kinésiologues certifiés accompagne enfants, adolescents et adultes dans la gestion du stress, des émotions et des troubles de l'apprentissage.</p>
+
+                <p>Nous croyons en une approche holistique qui considère l'être humain dans sa globalité : corps, mental et émotions.</p>
+
+                <h3 class="mt-4">Nos Valeurs</h3>
+                <ul class="check-list">
+                    <li><strong>Bienveillance</strong> : Écoute active et sans jugement</li>
+                    <li><strong>Professionnalisme</strong> : Formation continue et expertise</li>
+                    <li><strong>Respect</strong> : De votre rythme et de vos besoins</li>
+                    <li><strong>Confidentialité</strong> : Secret professionnel garanti</li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="image-placeholder mb-3">
+                    <img src="{{ url_for('static', filename='images/img_1.png') }}" alt="Centre" class="img-responsive">
+                </div>
+                <div class="info-box">
+                    <h3>Nos Spécialités</h3>
+                    <ul>
+                        <li>Kinésiologie éducative (Brain Gym)</li>
+                        <li>Gestion du stress et des émotions</li>
+                        <li>Troubles de l'apprentissage (dys, TDAH)</li>
+                        <li>Accompagnement périnatal</li>
+                        <li>Kinésiologie sportive</li>
+                        <li>Douleurs chroniques</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-light">
+    <div class="container">
+        <h2 class="text-center mb-4">Nous Trouver</h2>
+
+        <div class="grid grid-2 align-center">
+            <div>
+                <div id="map" style="height: 400px; border-radius: 12px; overflow: hidden;"></div>
+            </div>
+
+            <div>
+                <div class="contact-info-box">
+                    <h3>Adresse</h3>
+                    <p>{{ config.CENTRE_ADDRESS }}</p>
+
+                    <h3 class="mt-3">Transports</h3>
+                    <p>🚌 Arrêt "Port de Granville" à 2 min à pied</p>
+                    <p>🅿️ Parking gratuit à proximité</p>
+                    <p>🚗 Accès facile depuis la D911</p>
+
+                    <h3 class="mt-3">Contact</h3>
+                    <p>📞 {{ config.CENTRE_PHONE }}</p>
+                    <p>✉️ {{ config.CENTRE_EMAIL }}</p>
+
+                    <a href="{{ url_for('main.contact') }}" class="btn btn-primary mt-3">Prendre rendez-vous</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Initialisation de la carte OpenStreetMap
+    document.addEventListener('DOMContentLoaded', function() {
+        const map = L.map('map').setView([{{ config.CENTRE_LAT }}, {{ config.CENTRE_LON }}], 15);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        const marker = L.marker([{{ config.CENTRE_LAT }}, {{ config.CENTRE_LON }}]).addTo(map);
+        marker.bindPopup('<b>{{ config.CENTRE_NAME }}</b><br>{{ config.CENTRE_ADDRESS }}').openPopup();
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,32 @@
+===================================================
+STRUCTURE DU PROJET FLASK - CENTRE DE KINÉSIOLOGIE
+===================================================
+
+📁 projet_kinesio/
+├── 📁 app/
+│   ├── __init__.py
+│   ├── routes.py
+│   ├── 📁 static/
+│   │   ├── 📁 css/
+│   │   │   └── style.css
+│   │   ├── 📁 js/
+│   │   │   └── main.js
+│   │   └── 📁 images/
+│   │       └── (vos images ici)
+│   └── 📁 templates/
+│       ├── base.html
+│       ├── index.html
+│       ├── centre.html
+│       ├── praticiens.html
+│       └── contact.html
+├── config.py
+├── run.py
+└── requirements.txt
+
+
+
+
+
+
+
+

@@ -1,0 +1,117 @@
+<!-- ============================================ -->
+<!-- 📄 app/templates/base.html -->
+<!-- ============================================ -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Centre de Kinésiologie à Granville - Médecine douce, gestion du stress, troubles de l'apprentissage">
+    <meta name="keywords" content="kinésiologie, Granville, médecine douce, stress, bien-être">
+    <title>{% block title %}Centre de Kinésiologie Granville{% endblock %}</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Leaflet pour OpenStreetMap -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+
+    <!-- CSS personnalisé -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Header / Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <a href="{{ url_for('main.index') }}" class="logo">
+                    <span class="logo-icon">🌿</span>
+                    <span class="logo-text">{{ config.CENTRE_NAME }}</span>
+                </a>
+
+                <button class="mobile-menu-toggle" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <ul class="nav-menu">
+                    <li><a href="{{ url_for('main.index') }}" class="nav-link {% if request.endpoint == 'main.index' %}active{% endif %}">Accueil</a></li>
+                    <li><a href="{{ url_for('main.centre') }}" class="nav-link {% if request.endpoint == 'main.centre' %}active{% endif %}">Le Centre</a></li>
+                    <li><a href="{{ url_for('main.praticiens') }}" class="nav-link {% if request.endpoint == 'main.praticiens' %}active{% endif %}">Praticiens</a></li>
+                    <li><a href="{{ url_for('main.contact') }}" class="nav-link {% if request.endpoint == 'main.contact' %}active{% endif %}">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-container">
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">
+                        {{ message }}
+                        <button class="flash-close">&times;</button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Contenu principal -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>{{ config.CENTRE_NAME }}</h3>
+                    <p>Médecine douce et kinésiologie à Granville</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p>{{ config.CENTRE_ADDRESS }}</p>
+                    <p>Tél : {{ config.CENTRE_PHONE }}</p>
+                    <p>Email : {{ config.CENTRE_EMAIL }}</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Horaires</h4>
+                    <p>Lundi - Vendredi : 9h - 19h</p>
+                    <p>Samedi : 9h - 13h</p>
+                    <p>Dimanche : Fermé</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Liens utiles</h4>
+                    <ul>
+                        <li><a href="{{ url_for('main.index') }}">Accueil</a></li>
+                        <li><a href="{{ url_for('main.centre') }}">Le Centre</a></li>
+                        <li><a href="{{ url_for('main.praticiens') }}">Praticiens</a></li>
+                        <li><a href="{{ url_for('main.contact') }}">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 {{ config.CENTRE_NAME }}. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
+

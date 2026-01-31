@@ -1,0 +1,117 @@
+<!-- ============================================ -->
+<!-- 📄 app/templates/contact.html -->
+<!-- ============================================ -->
+{% extends "base.html" %}
+
+{% block title %}Contact - {{ config.CENTRE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Contactez-Nous</h1>
+        <p>Nous sommes à votre écoute</p>
+    </div>
+</section>
+
+<section class="section section-white">
+    <div class="container">
+        <div class="grid grid-2">
+            <div>
+                <h2>Envoyez-nous un message</h2>
+                <p>Remplissez le formulaire ci-dessous et nous vous répondrons dans les plus brefs délais.</p>
+
+                <form method="POST" action="{{ url_for('main.contact') }}" class="contact-form">
+                    <div class="form-group">
+                        <label for="nom">Nom complet *</label>
+                        <input type="text" id="nom" name="nom" required class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telephone">Téléphone</label>
+                        <input type="tel" id="telephone" name="telephone" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="6" required class="form-control"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg">Envoyer le message</button>
+                </form>
+            </div>
+
+            <div>
+                <div class="contact-info-card">
+                    <h3>Informations de Contact</h3>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h4>Adresse</h4>
+                            <p>{{ config.CENTRE_ADDRESS }}</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h4>Téléphone</h4>
+                            <p>{{ config.CENTRE_PHONE }}</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>{{ config.CENTRE_EMAIL }}</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🕐</div>
+                        <div>
+                            <h4>Horaires</h4>
+                            <p>Lundi - Vendredi : 9h - 19h<br>
+                            Samedi : 9h - 13h<br>
+                            Dimanche : Fermé</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box mt-3">
+                    <h4>Bon à savoir</h4>
+                    <p>Les consultations se font uniquement sur rendez-vous. Nous vous répondrons dans les 24h ouvrées.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-light">
+    <div class="container">
+        <h2 class="text-center mb-4">Comment nous trouver ?</h2>
+        <div id="map" style="height: 450px; border-radius: 12px; overflow: hidden;"></div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const map = L.map('map').setView([{{ config.CENTRE_LAT }}, {{ config.CENTRE_LON }}], 16);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        const marker = L.marker([{{ config.CENTRE_LAT }}, {{ config.CENTRE_LON }}]).addTo(map);
+        marker.bindPopup('<b>{{ config.CENTRE_NAME }}</b><br>{{ config.CENTRE_ADDRESS }}').openPopup();
+    });
+</script>
+{% endblock %}

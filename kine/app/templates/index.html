@@ -1,0 +1,122 @@
+
+<!-- ============================================ -->
+<!-- 📄 app/templates/index.html -->
+<!-- ============================================ -->
+{% extends "base.html" %}
+
+{% block title %}Accueil - Centre de Kinésiologie Granville{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+        <h1 class="hero-title fade-in">Bienvenue au Centre de Kinésiologie</h1>
+        <p class="hero-subtitle fade-in-delay">Médecine douce à Granville - Retrouvez votre équilibre</p>
+        <div class="hero-buttons fade-in-delay-2">
+            <a href="{{ url_for('main.contact') }}" class="btn btn-primary">Prendre rendez-vous</a>
+            <a href="{{ url_for('main.centre') }}" class="btn btn-secondary">Découvrir le centre</a>
+        </div>
+    </div>
+</section>
+
+<!-- Qu'est-ce que la kinésiologie -->
+<section class="section section-white">
+    <div class="container">
+        <div class="section-header">
+            <h2>Qu'est-ce que la Kinésiologie ?</h2>
+            <div class="section-divider"></div>
+        </div>
+        
+        <div class="grid grid-2">
+            <div class="content-text">
+                <p class="lead">La kinésiologie est une approche globale de l'être humain qui s'appuie sur les principes de la médecine traditionnelle chinoise et de la chiropractie.</p>
+                
+                <p>Elle utilise le test musculaire comme outil de communication avec le corps pour identifier les déséquilibres énergétiques et émotionnels.</p>
+                
+                <ul class="check-list">
+                    <li>Gestion du stress et des émotions</li>
+                    <li>Amélioration de l'apprentissage</li>
+                    <li>Soulagement des douleurs</li>
+                    <li>Développement personnel</li>
+                </ul>
+            </div>
+            
+            <div class="image-placeholder">
+                <img src="{{ url_for('static', filename='images/img.png') }}" alt="Kinésiologie" class="img-responsive">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Nos praticiens -->
+<section class="section section-light">
+    <div class="container">
+        <div class="section-header">
+            <h2>Nos Praticiens</h2>
+            <div class="section-divider"></div>
+            <p>Des professionnels certifiés à votre écoute</p>
+        </div>
+        
+        <div class="grid grid-2">
+            {% for praticien in praticiens %}
+            <div class="card card-praticien">
+                <div class="card-image">
+                    <img src="{{ url_for('static', filename='images/' ~ praticien.photo) }}" alt="{{ praticien.nom }}">
+                </div>
+                <div class="card-body">
+                    <h3>{{ praticien.nom }}</h3>
+                    <p class="praticien-titre">{{ praticien.titre }}</p>
+                    <p class="praticien-experience">{{ praticien.experience }}</p>
+                    <p>{{ praticien.description }}</p>
+                    <a href="{{ url_for('main.praticien_detail', praticien_id=praticien.id) }}" class="btn btn-outline">En savoir plus</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="{{ url_for('main.praticiens') }}" class="btn btn-primary">Voir tous les praticiens</a>
+        </div>
+    </div>
+</section>
+
+<!-- Pourquoi nous choisir -->
+<section class="section section-white">
+    <div class="container">
+        <div class="section-header">
+            <h2>Pourquoi Nous Choisir ?</h2>
+            <div class="section-divider"></div>
+        </div>
+        
+        <div class="grid grid-3">
+            <div class="feature-box">
+                <div class="feature-icon">🎓</div>
+                <h3>Expertise</h3>
+                <p>Praticiens certifiés avec plusieurs années d'expérience</p>
+            </div>
+            
+            <div class="feature-box">
+                <div class="feature-icon">💚</div>
+                <h3>Approche Douce</h3>
+                <p>Médecine naturelle respectueuse de votre corps</p>
+            </div>
+            
+            <div class="feature-box">
+                <div class="feature-icon">👂</div>
+                <h3>Écoute</h3>
+                <p>Un accompagnement personnalisé et bienveillant</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Final -->
+<section class="cta-section">
+    <div class="container text-center">
+        <h2>Prêt à retrouver votre équilibre ?</h2>
+        <p>Prenez rendez-vous dès aujourd'hui</p>
+        <a href="{{ url_for('main.contact') }}" class="btn btn-primary btn-lg">Nous contacter</a>
+    </div>
+</section>
+{% endblock %}

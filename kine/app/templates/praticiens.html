@@ -1,0 +1,52 @@
+<!-- ============================================ -->
+<!-- 📄 app/templates/praticiens.html -->
+<!-- ============================================ -->
+{% extends "base.html" %}
+
+{% block title %}Nos Praticiens - {{ config.CENTRE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Nos Praticiens</h1>
+        <p>Une équipe de professionnels certifiés</p>
+    </div>
+</section>
+
+<section class="section section-white">
+    <div class="container">
+        <div class="grid grid-2">
+            {% for praticien in praticiens %}
+            <div class="card card-praticien-full">
+                <div class="card-image">
+                    <img src="{{ url_for('static', filename='images/' ~ praticien.photo) }}" alt="{{ praticien.nom }}">
+                </div>
+                <div class="card-body">
+                    <h2>{{ praticien.nom }}</h2>
+                    <p class="praticien-titre">{{ praticien.titre }}</p>
+                    <p class="praticien-experience">{{ praticien.experience }}</p>
+
+                    <h3>Spécialités</h3>
+                    <ul class="specialites-list">
+                        {% for specialite in praticien.specialites %}
+                        <li>{{ specialite }}</li>
+                        {% endfor %}
+                    </ul>
+
+                    <h3>Formation</h3>
+                    <ul class="diplomes-list">
+                        {% for diplome in praticien.diplomes %}
+                        <li>{{ diplome }}</li>
+                        {% endfor %}
+                    </ul>
+
+                    <p class="mt-3">{{ praticien.description }}</p>
+
+                    <a href="{{ url_for('main.contact') }}" class="btn btn-primary">Prendre rendez-vous</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
